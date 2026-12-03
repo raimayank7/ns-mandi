@@ -2,9 +2,9 @@
 # Needs the repository secret NS_DATAGOV_KEY (the owner's own data.gov.in key). Without it the job stops quietly.
 # Designed & Developed by: Nivesh Sahayak (https://www.niveshsahayak.in/)
 name: Mandi prices
+# GitHub's runners cannot reach api.data.gov.in (connection timed out on 3 Dec 2026, most likely the site refuses
+# traffic from outside India), so there is no daily timer here: the prices are fetched from a PC in India and pushed.
 on:
-  schedule:
-    - cron: '30 13 * * *'   # 19:00 IST, after most markets report the day
   workflow_dispatch:
 permissions:
   contents: write

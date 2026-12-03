@@ -1,0 +1,31 @@
+# Daily mandi prices for mandi.niveshsahayak.in/prices/ (Agmarknet on data.gov.in, Government Open Data License - India).
+# Needs the repository secret NS_DATAGOV_KEY (the owner's own data.gov.in key). Without it the job stops quietly.
+# Designed & Developed by: Nivesh Sahayak (https://www.niveshsahayak.in/)
+name: Mandi prices
+on:
+  schedule:
+    - cron: '30 13 * * *'   # 19:00 IST, after most markets report the day
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: mandi-prices
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch today's prices
+        env:
+          NS_DATAGOV_KEY: ${{ secrets.NS_DATAGOV_KEY }}
+        run: |
+          if [ -z "$NS_DATAGOV_KEY" ]; then echo "No NS_DATAGOV_KEY secret yet: nothing to do."; exit 0; fi
+          python3 -X utf8 scripts/fetch_mandi.py prices
+      - name: Save if anything changed
+        run: |
+          git config user.name "Nivesh Sahayak"
+          git config user.email "188666799+raimayank7@users.noreply.github.com"
+          git add prices
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -m "Mandi prices $(date -u +%Y-%m-%d)"
+          git push

@@ -104,7 +104,7 @@
     var role = {};
     (docs || []).forEach(function (d) {
       if (d.type !== 'mandi') return;
-      if (d.buyer && d.buyer.name) role[key(d.buyer.name)] = role[key(d.buyer.name)] || 'farmer';
+      if (d.buyer && d.buyer.name) role[key(d.buyer.name)] = role[key(d.buyer.name)] && role[key(d.buyer.name)] !== 'farmer' ? 'both' : 'farmer';
       if (d.cust && d.cust.name) role[key(d.cust.name)] = role[key(d.cust.name)] === 'farmer' ? 'both' : 'buyer';
     });
     return Object.keys(role).map(function (k) {

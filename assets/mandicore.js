@@ -105,7 +105,7 @@
     (docs || []).forEach(function (d) {
       if (d.type !== 'mandi') return;
       if (d.buyer && d.buyer.name) role[key(d.buyer.name)] = role[key(d.buyer.name)] && role[key(d.buyer.name)] !== 'farmer' ? 'both' : 'farmer';
-      if (d.cust && d.cust.name) role[key(d.cust.name)] = role[key(d.cust.name)] === 'farmer' ? 'both' : 'buyer';
+      if (d.cust && d.cust.name) role[key(d.cust.name)] = role[key(d.cust.name)] && role[key(d.cust.name)] !== 'buyer' ? 'both' : 'buyer';
     });
     return Object.keys(role).map(function (k) {
       var p = parties[k] || { name: k, bal: 0 };
